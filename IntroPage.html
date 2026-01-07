@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>আপনার সমস্যা জানান</title>
+<style>
+body {
+    background:black;
+    font-family:Poppins, sans-serif;
+    margin:0;
+    padding:0;
+    text-align:center;
+}
+
+/* Header Box */
+.header-box {
+    background:#0033CC;
+    padding:15px;
+    margin:15px;
+    border-radius:10px;
+}
+.header-box h2, .header-box h3 {
+    margin:4px;
+    color:white;
+}
+
+/* YouTube Video */
+iframe {
+    width:90%;
+    height:230px;
+    border-radius:12px;
+    margin-top:10px;
+}
+
+/* Notice Text Box */
+.notice-box {
+    background:white;
+    color:black;
+    padding:12px;
+    width:88%;
+    margin:15px auto;
+    border-radius:8px;
+    font-size:15px;
+    font-weight:500;
+}
+
+/* Button Disabled */
+button {
+    width:90%;
+    padding:15px;
+    font-size:18px;
+    font-weight:bold;
+    border:none;
+    border-radius:8px;
+    margin-top:10px;
+}
+.btn-disabled {
+    background:#555;
+    color:white;
+    cursor:not-allowed;
+    opacity:0.6;
+}
+
+/* Button Enabled Green Glow */
+.btn-enabled {
+    background:#00AA00;
+    color:white;
+    cursor:pointer;
+    opacity:1;
+    animation: glow 1s infinite alternate;
+}
+@keyframes glow {
+    0% {opacity:1;}
+    100% {opacity:0.7;}
+}
+
+/* Google Form Container */
+#formContainer {
+    display:none;
+    margin-top:20px;
+}
+#formContainer iframe {
+    width:95%;
+    height:700px;
+    border-radius:10px;
+}
+
+/* Footer Notes */
+.footer-note {
+    color:#ddd;
+    font-size:14px;
+    margin:25px 20px 10px;
+    line-height:1.6;
+}
+
+/* Quote Section */
+.footer-quote {
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    margin-top:12px;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+<div class="header-box">
+    <h2>আপনার সমস্যা জানান</h2>
+    <h3>চাঁপদানি বিধানসভা কেন্দ্র</h3>
+</div>
+
+<!-- YouTube Video Auto-play (Muted autoplay for browser policy) -->
+<iframe id="ytplayer"
+src="https://www.youtube.com/embed/Tdoy26XQIfc?autoplay=1&mute=1&controls=0&playsinline=1&end=30"
+frameborder="0"
+allow="autoplay; encrypted-media; picture-in-picture"
+allowfullscreen>
+</iframe>
+
+<!-- Notice Box -->
+<div class="notice-box">
+    ভিডিওটি সম্পূর্ণ হলে পরে নিচের বটনে ক্লিক করে আপনার সমস্যাটি জানান।
+</div>
+
+<!-- Button (Initially Disabled) -->
+<button id="formBtn" class="btn-disabled" disabled>
+👉🏻 এখানে ক্লিক করে সমস্যা জানান 👆
+</button>
+
+<!-- Google Form (opens after clicking button) -->
+<div id="formContainer">
+    <iframe src="https://forms.gle/9vZJKTKrv9AhQQWo9" frameborder="0"></iframe>
+</div>
+
+<!-- Footer Note + Quote -->
+<div class="footer-note">
+⭐ লিখতে না পারলে কিবোর্ডের 🎤 চিহ্নে চাপ দিয়ে বাংলায় মুখে বলুন মোবাইল নিজে থেকেই লিখে নেবে।
+</div>
+
+<div class="footer-quote">
+"আপনার সমস্যাই আমাদের দায়িত্ব"<br>
+-চাঁপদানি বিধানসভা কেন্দ্র
+</div>
+
+<script>
+// Enable button after video ends (30 sec + 1 sec buffer)
+setTimeout(() => {
+    let btn = document.getElementById("formBtn");
+    btn.disabled = false;
+    btn.className = "btn-enabled";
+}, 31000);
+
+// Open Google Form when button clicked
+document.getElementById("formBtn").addEventListener("click", function() {
+    document.getElementById("formContainer").style.display="block";
+});
+</script>
+
+</body>
+</html>
